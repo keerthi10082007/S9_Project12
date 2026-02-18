@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to top, #020617, #0b1d3a 60%, #1e3a8a);
+  position: relative;
+}
+
+/* ⭐ star layer */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(1.5px 1.5px at 30% 80%, white, transparent),
+    radial-gradient(2px 2px at 50% 40%, white, transparent),
+    radial-gradient(1px 1px at 70% 60%, white, transparent),
+    radial-gradient(2px 2px at 90% 30%, white, transparent);
+  animation: sparkle 3s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #60a5fa;
+  color: white;
+  font-size: 14px;
+  margin: 5px;
+  box-shadow: 0 0 12px rgba(96,165,250,0.6);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #3b82f6;
+}
+
+/* overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+/* modal */
+.model {
+  width: 320px;
+  padding: 25px;
+  border-radius: 14px;
+  color: white;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow:
+    0 0 30px rgba(96,165,250,0.5),
+    inset 0 0 20px rgba(255,255,255,0.05);
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.model h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.model input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  color: white;
+}
+
+.model input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.model input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(96,165,250,0.5);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
